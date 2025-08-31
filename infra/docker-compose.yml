@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: sg_companies_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: sg_companies
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d
